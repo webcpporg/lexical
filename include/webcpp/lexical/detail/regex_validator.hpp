@@ -709,7 +709,7 @@ private:
     // `/`, and in a class `-`.
     [[nodiscard]] static constexpr bool simple_escape(char32_t e, bool in_class) noexcept {
         constexpr std::u32string_view simple = U"fnrtv^$\\.*+?()[]{}|/";
-        return simple.find(e) != std::u32string_view::npos || (in_class && e == '-');
+        return simple.contains(e) || (in_class && e == '-');
     }
 
     // A CharacterEscape after its first letter `e`, as the code point it names.
@@ -749,7 +749,7 @@ private:
     // `\p{...}` or `\P{...}`, which it then reads; failed on an unknown property.
     constexpr bool class_escape(char32_t e) noexcept {
         constexpr std::u32string_view classes = U"dDwWsS";
-        if (classes.find(e) != std::u32string_view::npos) {
+        if (classes.contains(e)) {
             return true;
         }
         return (e == 'p' || e == 'P') && property();

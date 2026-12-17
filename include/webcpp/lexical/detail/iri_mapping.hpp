@@ -173,8 +173,7 @@ bool with_mapped_iri(std::string_view run, std::pmr::memory_resource* resource, 
     std::pmr::polymorphic_allocator<char> allocator(
         resource != nullptr ? resource : std::pmr::get_default_resource());
     char* const buffer = allocator.allocate(*length);
-    const boost::scope::scope_exit release(
-        [&]() noexcept { allocator.deallocate(buffer, *length); });
+    const boost::scope::scope_exit release([&] noexcept { allocator.deallocate(buffer, *length); });
     map_iri(run, std::span<char>(buffer, *length));
     return parse(std::string_view(buffer, *length));
 }

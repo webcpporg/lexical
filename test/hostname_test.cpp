@@ -452,8 +452,7 @@ void only_the_three_separators_map_to_a_dot() {
         }
         std::array<char, webcpp::idna::max_domain_length> ascii{};
         const auto converted = webcpp::idna::to_ascii(ascii, "a" + utf8_of(cp) + "b");
-        if (!converted ||
-            std::string_view(ascii.data(), converted.value()).find('.') == std::string_view::npos) {
+        if (!converted || !std::string_view(ascii.data(), converted.value()).contains('.')) {
             continue;
         }
         ++found;
