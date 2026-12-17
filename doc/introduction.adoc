@@ -67,7 +67,7 @@ URI reference and no URI, which needs a scheme.
 `<webcpp/lexical.hpp>` includes every format but `regex`, whose header
 `<webcpp/lexical/regex.hpp>` brings the Unicode tables of ECMA-262's classes;
 the names are in the namespaces `webcpp::lexical` and
-`webcpp::lexical::grammar`. lexical is header-only {cpp}20 and needs Boost
+`webcpp::lexical::grammar`. lexical is header-only {cpp}23 and needs Boost
 1.92 or newer: Boost.URL, whose compiled part webcpp builds from Boost's
 sources for every target, and Boost.System; and webcpp's configuration,
 config, and webcpp::idna, for internationalized names. A b2
