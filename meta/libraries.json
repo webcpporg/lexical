@@ -2,9 +2,9 @@
     "key": "lexical",
     "name": "lexical",
     "authors": ["R"],
-    "description": "Validators and Boost.URL grammar rules for the string formats of JSON Schema, for C++20.",
+    "description": "Validators and Boost.URL grammar rules for the string formats of JSON Schema, for C++23.",
     "category": ["Parsing", "String"],
     "maintainers": ["R <github.overboard312@passmail.net>"],
-    "cxxstd": "20",
+    "cxxstd": "23",
     "port-of": null
 }

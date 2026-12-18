@@ -1,6 +1,6 @@
 # lexical
 
-lexical is a header-only C++20 library of validators and Boost.URL grammar
+lexical is a header-only C++23 library of validators and Boost.URL grammar
 rules for the string formats of JSON Schema, one of the libraries of
 [webcpp](https://github.com/webcpporg/webcpp). Each format is a function that
 takes a `std::string_view` and answers `bool`, and, but `regex`, a rule of
@@ -68,7 +68,7 @@ json-pointer /a~1b: valid
 
 `<webcpp/lexical.hpp>` includes every format but `regex`, whose header
 `<webcpp/lexical/regex.hpp>` brings the Unicode tables of ECMA-262's classes.
-lexical needs Boost 1.92 or newer (URL, whose compiled part webcpp builds from
+lexical needs Boost 1.93 or newer (URL, whose compiled part webcpp builds from
 Boost's sources, and System), webcpp's configuration, config, and webcpp::idna,
 which `/webcpp/lexical//lexical` brings. It runs natively,
 on wasm32-wasip2 and wasm32-wasip3, and on emscripten.

@@ -13,7 +13,7 @@ a fragment allowed, and `is_uri_reference` is Boost.URL's
 lexical's, and so are their rules, `uri_rule` and `uri_reference_rule`.
 RFC 3986 4.2 gives a relative
 reference that has an authority a `path-abempty`, empty or led by `/`.
-Boost.URL 1.92 accepts `+//example.com:abc/p+`, read as host `example.com`, an
+Boost.URL 1.93 accepts `+//example.com:abc/p+`, read as host `example.com`, an
 empty port and the path `abc/p`, and `+//a@b@example.com/+`, read as user `a`,
 host `b` and the path `+@example.com/+`. With a scheme it refuses both, and
 stops the URI at the authority, so that inside a larger grammar Boost.URL's
@@ -23,7 +23,7 @@ relative reference whose path after an authority is neither empty nor led by
 The guard stays until a Boost release refuses those references itself.
 
 RFC 3986 holds `[` and `]` only around an IP literal (3.2.2): a path, a query
-and a fragment hold them percent-encoded, as `%5B` and `%5D`. Boost.URL 1.92
+and a fragment hold them percent-encoded, as `%5B` and `%5D`. Boost.URL 1.93
 refuses them in a path and a fragment, and accepts them in a query:
 `+http://a/?[x]+` is a URI for Boost.URL. lexical refuses a bracket in a query,
 in `is_uri`, `is_uri_reference`, `is_iri`, `is_iri_reference` and their rules
@@ -33,7 +33,7 @@ until a Boost release refuses those brackets itself.
 
 RFC 3986 3.5 gives a fragment `pchar`, `/` and `?` alone: the first `+#+`
 starts the fragment, and a second is held only percent-encoded, as `%23`.
-Boost.URL 1.92 adds `+#+` to its fragment characters on purpose, so
+Boost.URL 1.93 adds `+#+` to its fragment characters on purpose, so
 `+http://a/#x#y+` is a URI for Boost.URL, whose fragment is `+x#y+`. lexical
 refuses a `+#+` in a fragment, in the same four functions and their rules,
 which give `error::invalid` for it inside a larger grammar; `+#x%23y+` stays
@@ -73,7 +73,7 @@ include::{examples}/lexical_iri.expected[]
 
 RFC 3986 3.2.2's IP literal holds an IPv6 address or an `IPvFuture`, and no
 zone identifier. RFC 6874 added one, `+http://[fe80::1%25eth0]/+`, which
-Boost.URL 1.92 takes; RFC 9844 obsoleted RFC 6874 in 2025 and reverted its
+Boost.URL 1.93 takes; RFC 9844 obsoleted RFC 6874 in 2025 and reverted its
 change to RFC 3986. lexical refuses a zone identifier, in the same four
 functions and their rules, which give `error::invalid` for it inside a larger
 grammar; `%25` outside an IP literal stays valid. This guard stays until a
@@ -91,7 +91,7 @@ that calls `is_uri` is 85,625 bytes larger than an empty one.
 === Known deviations
 
 lexical is faithful to RFC 3986, the reference JSON Schema names for these
-formats, where Boost.URL 1.92 is more liberal. lexical refuses four things
+formats, where Boost.URL 1.93 is more liberal. lexical refuses four things
 Boost.URL accepts: a relative reference whose path after an authority is
 neither empty nor led by `/`; `[` or `]` in a query; `+#+` in a fragment; and
 a zone identifier in an IP literal. Its rules also refuse a reference that

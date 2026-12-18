@@ -43,7 +43,7 @@ namespace grammar {
 /**
  The rule of RFC 3986 3's URI: Boost.URL's `uri_rule`, then a guard.
 
- Boost.URL 1.92 accepts "[" and "]" in a query, which RFC 3986 holds only around an IP literal,
+ Boost.URL 1.93 accepts "[" and "]" in a query, which RFC 3986 holds only around an IP literal,
  "#" in a fragment, which RFC 3986 3.5 refuses there, and RFC 6874's zone identifier in an IP
  literal, which RFC 9844 withdrew, and stops a URI at an authority that holds two at signs; the
  guard refuses each with `error::invalid`. Otherwise the rule yields Boost.URL's `url_view` of
@@ -94,7 +94,7 @@ inline result<boost::urls::url_view> uri_rule_t::parse(char const*& it,
 /**
  The rule of RFC 3986 4.1's URI-reference: Boost.URL's `uri_reference_rule`, then a guard.
 
- Boost.URL 1.92 accepts a relative reference whose path after the authority is not
+ Boost.URL 1.93 accepts a relative reference whose path after the authority is not
  `path-abempty` (RFC 3986 4.2), as `//example.com:abc/p`, whose port is not a number, and an
  authority that holds two at signs; with a scheme, it stops the URI at that authority. It also
  accepts "[" and "]" in a query, which RFC 3986 holds only around an IP literal, "#" in a

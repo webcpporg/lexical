@@ -34,7 +34,7 @@ holds only what is specific to lexical.
   lies. Moving the submodule is a change of its own, with every new failure
   fixed or listed in it.
 - **The uri-reference guard.** `detail/uri_guard.hpp` refuses what Boost.URL
-  1.92's `uri_reference_rule` wrongly accepts: a relative reference whose
+  1.93's `uri_reference_rule` wrongly accepts: a relative reference whose
   path after an authority is not empty and not led by `/`
   (`refuses_relative_authority_path`). With a scheme, Boost.URL stops the URI
   at that authority instead, and `refuses_authority_before_segment` makes the
@@ -44,7 +44,7 @@ holds only what is specific to lexical.
   Boost does, and `refuses_relative_authority_path` then leaves in a change
   of its own, with a changelog line, while `refuses_authority_before_segment`,
   `the_guard` and `the_rule_inside_a_grammar` stay.
-- **The bracket guard.** Boost.URL 1.92's query characters hold `[` and `]`
+- **The bracket guard.** Boost.URL 1.93's query characters hold `[` and `]`
   (`boost/url/rfc/detail/charsets.hpp`, `query_chars`), which RFC 3986
   holds only around an IP literal. `refuses_bracket_in_query` refuses them
   in lexical's `uri_rule` and `uri_reference_rule`, so `is_uri`,
@@ -54,7 +54,7 @@ holds only what is specific to lexical.
   Boost refuses them itself, and the guard then leaves in a change of its
   own, with a changelog line, while `brackets_only_around_an_ip_literal`
   stays.
-- **The fragment guard.** Boost.URL 1.92's fragment characters hold `#`
+- **The fragment guard.** Boost.URL 1.93's fragment characters hold `#`
   (`boost/url/rfc/detail/charsets.hpp`, `fragment_chars`, on purpose
   upstream), which RFC 3986 3.5 refuses in a fragment.
   `refuses_number_sign_in_fragment` refuses it in lexical's `uri_rule` and
@@ -64,7 +64,7 @@ holds only what is specific to lexical.
   configured Boost refuses it itself, and the guard then leaves in a change
   of its own, with a changelog line, while
   `one_number_sign_before_the_fragment` stays.
-- **The zone guard.** Boost.URL 1.92's IP literal takes RFC 6874's zone
+- **The zone guard.** Boost.URL 1.93's IP literal takes RFC 6874's zone
   identifier (`boost/url/rfc/detail/impl/ipv6_addrz_rule.hpp`), which RFC
   9844 withdrew from RFC 3986's syntax in 2025 when it obsoleted RFC 6874.
   `refuses_zone_identifier` refuses it in lexical's `uri_rule` and
@@ -73,7 +73,7 @@ holds only what is specific to lexical.
   Boost refuses one itself, and the guard then leaves in a change of its
   own, with a changelog line, while `no_zone_identifier` stays.
 - **What lexical keeps of Boost.URL.** Compared with RFC 3986's ABNF, one
-  verdict of Boost.URL 1.92 is stricter than RFC 3986, which lexical keeps,
+  verdict of Boost.URL 1.93 is stricter than RFC 3986, which lexical keeps,
   as it never loosens Boost.URL: an `IPvFuture` led by an uppercase `V`
   (RFC 5234 makes the ABNF's `"v"` case-insensitive) is refused.
   `uri_test`'s `ipvfuture_keeps_boost_urls_verdict` fails the day Boost

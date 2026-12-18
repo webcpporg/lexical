@@ -4,12 +4,12 @@
 // accompanying file LICENSE_1_0.txt or copy at
 // https://www.boost.org/LICENSE_1_0.txt)
 
-// The guard over Boost.URL 1.92's uri_reference_rule, which accepts a relative reference whose
+// The guard over Boost.URL 1.93's uri_reference_rule, which accepts a relative reference whose
 // path after an authority is not path-abempty, and stops a URI at an authority that the same
 // characters follow. refuses_relative_authority_path leaves with the first Boost release that
 // refuses those relative references itself (test/uri_test.cpp, boost_url_still_needs_the_guard);
 // refuses_authority_before_segment stays, since that release stops them at the authority too.
-// refuses_bracket_in_query covers Boost.URL 1.92's query characters, which hold "[" and "]"
+// refuses_bracket_in_query covers Boost.URL 1.93's query characters, which hold "[" and "]"
 // (boost/url/rfc/detail/charsets.hpp, query_chars); it leaves with the first Boost release that
 // refuses them (test/uri_test.cpp, boost_url_still_takes_brackets_in_a_query).
 // refuses_number_sign_in_fragment covers its fragment characters, which hold "#" (the same file,
@@ -71,7 +71,7 @@ inline bool refuses_bracket_in_query(boost::urls::url_view u) noexcept {
  True when a reference holds "#" in its fragment, which RFC 3986 3.5 refuses: the first "#" ends
  what precedes the fragment, and the fragment holds pchar, "/" and "?" alone.
 
- Tip: Boost.URL 1.92 adds "#" to its fragment characters on purpose (its commit "hash is fragment
+ Tip: Boost.URL 1.93 adds "#" to its fragment characters on purpose (its commit "hash is fragment
  char"), so a second "#" stays in the fragment there.
 */
 inline bool refuses_number_sign_in_fragment(boost::urls::url_view u) noexcept {
@@ -82,7 +82,7 @@ inline bool refuses_number_sign_in_fragment(boost::urls::url_view u) noexcept {
  True when a reference's IP literal holds a zone identifier, which RFC 3986 3.2.2 refuses: its
  IP-literal is an IPv6address or an IPvFuture, and the "%" of a zone identifier is neither.
 
- Tip: RFC 6874 added one to RFC 3986's IP-literal, which Boost.URL 1.92 takes; RFC 9844 obsoleted
+ Tip: RFC 6874 added one to RFC 3986's IP-literal, which Boost.URL 1.93 takes; RFC 9844 obsoleted
  RFC 6874 and reverted that change.
 */
 inline bool refuses_zone_identifier(boost::urls::url_view u) noexcept {

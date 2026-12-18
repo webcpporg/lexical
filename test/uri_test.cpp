@@ -84,7 +84,7 @@ void uris_and_references() {
 
 void the_guard() {
     // RFC 3986 4.2: a relative reference with an authority has a path-abempty, empty or led by
-    // "/". Boost.URL 1.92 reads each of these as an authority and a path that is neither: after a
+    // "/". Boost.URL 1.93 reads each of these as an authority and a path that is neither: after a
     // port that is not a number, a second at sign, or an IP literal.
     reference("//example.com:abc/p", false);
     reference("//a@b@example.com/", false);
@@ -108,7 +108,7 @@ void the_guard() {
 
 void brackets_only_around_an_ip_literal() {
     // RFC 3986 3.2.2: "[" and "]" delimit an IP literal and nothing else; a query (3.4), a path
-    // (3.3) and a fragment (3.5) hold them only percent-encoded. Boost.URL 1.92 takes them in a
+    // (3.3) and a fragment (3.5) hold them only percent-encoded. Boost.URL 1.93 takes them in a
     // query.
     constexpr std::array<std::string_view, 8> refused{
         "http://a/?[x]",    // the query
@@ -144,7 +144,7 @@ void brackets_only_around_an_ip_literal() {
 
 void one_number_sign_before_the_fragment() {
     // RFC 3986 3.5: fragment = *( pchar / "/" / "?" ). The first "#" starts the fragment, which
-    // holds no other but percent-encoded, as "%23". Boost.URL 1.92 takes "#" in a fragment.
+    // holds no other but percent-encoded, as "%23". Boost.URL 1.93 takes "#" in a fragment.
     constexpr std::array<std::string_view, 6> refused{
         "http://a/#x#y",     //
         "http://a/#x#",      //
@@ -210,7 +210,7 @@ void boost_url_still_needs_the_guard() {
 void no_zone_identifier() {
     // RFC 3986 3.2.2's IP-literal holds an IPv6address or an IPvFuture, and no zone identifier:
     // RFC 9844 obsoleted RFC 6874, which had added one, and reverted its change to RFC 3986.
-    // Boost.URL 1.92 takes RFC 6874's.
+    // Boost.URL 1.93 takes RFC 6874's.
     constexpr std::array<std::string_view, 5> refused{
         "http://[fe80::1%25eth0]/",     //
         "http://[::1%25a]:80/p?q#f",    //
@@ -247,7 +247,7 @@ void boost_url_still_takes_a_zone_identifier() {
 
 void ipvfuture_keeps_boost_urls_verdict() {
     // RFC 3986 3.2.2's IPvFuture starts with "v", which RFC 5234 2.3 makes case-insensitive, as
-    // every quoted string of ABNF; Boost.URL 1.92 refuses "V" (the page's "Known deviations"), and
+    // every quoted string of ABNF; Boost.URL 1.93 refuses "V" (the page's "Known deviations"), and
     // lexical does not loosen Boost.URL. When this fails, Boost.URL takes "V" itself: the two false
     // verdicts become true, RFC 3986's, as does iri_test's on "http://[V1.x]/", and the deviation
     // leaves the page and AGENTS.md.
